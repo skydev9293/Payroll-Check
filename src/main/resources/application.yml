@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: payroll-check-system
+
+  datasource:
+    url: jdbc:h2:mem:payrolldb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+
+  security:
+    user:
+      name: admin
+      password: admin123
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# API Documentation
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+# Application specific properties
+payroll:
+  tax:
+    federal:
+      # Federal income tax brackets for 2024 (single filer)
+      brackets:
+        - rate: 0.10
+          max: 11000
+        - rate: 0.12
+          max: 44725
+        - rate: 0.22
+          max: 95375
+        - rate: 0.24
+          max: 182100
+        - rate: 0.32
+          max: 231250
+        - rate: 0.35
+          max: 578125
+        - rate: 0.37
+          max: 999999999
+    fica:
+      social-security-rate: 0.062
+      social-security-wage-base: 160200
+      medicare-rate: 0.0145
+      additional-medicare-rate: 0.009
+      additional-medicare-threshold: 200000
+    state:
+      default-rate: 0.05
